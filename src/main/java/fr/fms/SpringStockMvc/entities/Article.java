@@ -14,4 +14,9 @@ public class Article {
     private Long id;
     private String description;
     private double price;
+
+    public Article(String description, double price) {
+        this.description = description;
+        this.price = price;
+    }
 }
