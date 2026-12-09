@@ -2,9 +2,11 @@ package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.service.ArticleService;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -18,9 +20,9 @@ public class ArticleController {
     }
 
     @GetMapping("/index")
-    public String index(Model model) {
+    public String index(Model model, @RequestParam(name="page", defaultValue="0") int page) {
 
-        List<Article> articles = articleService.getAllArticles();
+        Page<Article> articles = articleService.getArticlesByPage(page, 5);
 
         model.addAttribute("listArticle", articles);
 
