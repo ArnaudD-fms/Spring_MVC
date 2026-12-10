@@ -23,9 +23,13 @@ public class Article {
     private String brand;
     private double price;
 
-    public Article(String name, String brand, double price) {
+    @ManyToOne
+    private Category category;
+
+    public Article(String name, String brand, double price, Category category) {
         this.name = name;
         this.brand = brand;
         this.price = price;
+        this.category = category;
     }
 }
