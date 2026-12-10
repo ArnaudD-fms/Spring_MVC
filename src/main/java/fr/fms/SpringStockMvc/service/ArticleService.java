@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -27,5 +28,9 @@ public class ArticleService {
 
     public Page<Article> searchArticles(String keyword, int page, int size) {
         return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
+    }
+
+    public void deleteArticle(Long id) {
+        articleRepository.deleteById(id);
     }
 }
