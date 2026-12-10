@@ -27,6 +27,7 @@ public class ArticleController {
         Page<Article> articles = articleService.searchArticles(keyword, page, 5);
 
         model.addAttribute("listArticle", articles);
+        model.addAttribute("keyword", keyword);
 
         return "articles";
     }
