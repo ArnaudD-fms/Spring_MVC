@@ -10,6 +10,19 @@
     <body>
         <main layout:fragment="content">
             <div class="container mt-4">
+                <div class="mb-4 d-flex flex-wrap gap-2">
+                    <a th:href="@{/index(keyword=${keyword})}"
+                       class="badge rounded-pill text-decoration-none p-2 category-tag"
+                       th:classappend="${selectedCategory == null} ? 'bg-primary' : 'bg-secondary'">
+                        Toutes
+                    </a>
+                    <a th:each="category : ${categories}"
+                       th:href="@{/index(categoryId=${category.id}, keyword=${keyword})}"
+                       th:text="${category.name}"
+                       class="badge rounded-pill text-decoration-none p-2 category-tag"
+                       th:classappend="${selectedCategory == category.id} ? 'bg-primary' : 'bg-secondary'">
+                    </a>
+                </div>
                 <div class="card border-primary">
                     <div class="card-header bg-primary text-white">
                         Liste des articles

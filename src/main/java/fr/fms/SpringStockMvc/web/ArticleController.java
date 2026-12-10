@@ -2,6 +2,7 @@ package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.service.ArticleService;
+import fr.fms.SpringStockMvc.service.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -19,20 +20,25 @@ import java.util.List;
 public class ArticleController {
 
     private final ArticleService articleService;
+    private final CategoryService categoryService;
 
-    public ArticleController(ArticleService articleService) {
+    public ArticleController(ArticleService articleService, CategoryService categoryService) {
         this.articleService = articleService;
+        this.categoryService = categoryService;
     }
 
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name="page", defaultValue="0") int page,
-                        @RequestParam(name="keyword", defaultValue="") String keyword) {
+                        @RequestParam(name="keyword", defaultValue="") String keyword,
+                        @RequestParam(name="categoryId", required=false) Long categoryId) {
 
-        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
+        Page<Article> articles = articleService.searchArticles(keyword, categoryId, page, 5);
 
         model.addAttribute("listArticle", articles);
         model.addAttribute("keyword", keyword);
+        model.addAttribute("categories", categoryService.getAllCategories());
+        model.addAttribute("selectedCategory", categoryId);
 
         return "articles";
     }

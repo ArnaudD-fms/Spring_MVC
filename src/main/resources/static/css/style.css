@@ -1,0 +1,7 @@
+.category-tag {
+    transition: opacity 0.2s ease;
+}
+
+.category-tag:hover {
+    opacity: 0.8;
+}
