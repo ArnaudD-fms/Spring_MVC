@@ -37,7 +37,10 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 		articleRepository.save(new Article("telNul", "Motorola", 80));
 		articleRepository.save(new Article("S54", "Samsung", 1200));
 		articleRepository.save(new Article("33-20", "Nokia", 5000));
-*/
+		articleRepository.save(new Article("P451", "Dalek", 800));
+		articleRepository.save(new Article("P452", "Dalek", 1100));
+		articleRepository.save(new Article("P453", "Dalek", 1500));
+ */
 
 		articleRepository.findAll().forEach(System.out::println);
 	}

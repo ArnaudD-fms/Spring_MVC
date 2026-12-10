@@ -20,9 +20,11 @@ public class ArticleController {
     }
 
     @GetMapping("/index")
-    public String index(Model model, @RequestParam(name="page", defaultValue="0") int page) {
+    public String index(Model model,
+                        @RequestParam(name="page", defaultValue="0") int page,
+                        @RequestParam(name="keyword", defaultValue="") String keyword) {
 
-        Page<Article> articles = articleService.getArticlesByPage(page, 5);
+        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
 
         model.addAttribute("listArticle", articles);
 
